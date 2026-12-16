@@ -1,0 +1,45 @@
+# Publica website/dist en GitHub Pages. Solo se ejecuta a mano: Actions > Publicar sitio > Run workflow.
+name: Publicar sitio
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: pages
+  cancel-in-progress: false
+jobs:
+  publicar:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.pagina.outputs.page_url }}
+    defaults:
+      run:
+        working-directory: website
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: website/package-lock.json
+      - run: npm ci
+        env:
+          PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD: 1
+      # Settings > Secrets and variables > Actions > Variables. Son valores públicos, no secretos.
+      - run: npm run build
+        env:
+          VITE_SITE_URL: ${{ vars.VITE_SITE_URL }}
+          VITE_WHATSAPP: ${{ vars.VITE_WHATSAPP }}
+          VITE_WEBHOOK_URL: ${{ vars.VITE_WEBHOOK_URL }}
+          VITE_GA_ID: ${{ vars.VITE_GA_ID }}
+          VITE_META_PIXEL_ID: ${{ vars.VITE_META_PIXEL_ID }}
+          VITE_MEDIA_URL: ${{ vars.VITE_MEDIA_URL }}
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: website/dist
+      - id: pagina
+        uses: actions/deploy-pages@v4

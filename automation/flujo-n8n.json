@@ -1,0 +1,397 @@
+{
+  "name": "LeadMotion | Prospectos del sitio",
+  "nodes": [
+    {
+      "id": "formulario-del-sitio",
+      "name": "Formulario del sitio",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [
+        0,
+        300
+      ],
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "leadmotion-prospectos",
+        "responseMode": "responseNode",
+        "options": {
+          "allowedOrigins": "https://CAMBIAR-POR-EL-DOMINIO-DEL-SITIO"
+        }
+      },
+      "webhookId": "leadmotion-prospectos"
+    },
+    {
+      "id": "validar-solicitud",
+      "name": "Validar solicitud",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        220,
+        300
+      ],
+      "parameters": {
+        "jsCode": "function validarSolicitud(cuerpo, ahora) {\n  const b = cuerpo && typeof cuerpo === 'object' && !Array.isArray(cuerpo) ? cuerpo : {};\n  const txt = (v, max) => (typeof v === 'string' ? v : '').replace(/[\\u0000-\\u0009\\u000B-\\u001F\\u007F]/g, ' ').trim().slice(0, max);\n  const una = (v, max) => txt(v, max).replace(/\\s+/g, ' ');\n  const CANTIDADES = ['1 video', '4 videos', '8 videos', '12 videos', 'Más de 12 videos', 'Proyecto personalizado'];\n  const p = {\n    id: una(b.id, 36).toLowerCase(), nombre: una(b.nombre, 100), empresa: una(b.empresa, 120), whatsapp: una(b.whatsapp, 22), correo: una(b.correo, 120).toLowerCase(), red: una(b.red, 120),\n    servicio: una(b.servicio, 80), cantidad: una(b.cantidad, 30), duracion: una(b.duracion, 40), paquete: una(b.paquete, 60), descripcion: txt(b.descripcion, 1500), presupuesto: una(b.presupuesto, 60),\n    fuente: una(b.fuente, 200) || 'directo', referencia: una(b.referencia, 200), pagina: una(b.pagina, 300), consentimiento: b.consentimiento === true,\n    utm: Object.fromEntries(['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term', 'fbclid', 'gclid', 'ttclid'].flatMap((k) => (una(b.utm && b.utm[k], 200) ? [[k, una(b.utm[k], 200)]] : []))),\n  };\n  const errores = [];\n  if (!/^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/.test(p.id)) errores.push('id');\n  if (p.nombre.length < 3) errores.push('nombre');\n  if (p.empresa.length < 2) errores.push('empresa');\n  const tel = p.whatsapp.replace(/\\D/g, '');\n  if (tel.length < 10 || tel.length > 15) errores.push('whatsapp');\n  if (p.correo && !/^[^\\s@]+@[^\\s@]+\\.[^\\s@]{2,}$/.test(p.correo)) errores.push('correo');\n  if (!p.servicio) errores.push('servicio');\n  if (!CANTIDADES.includes(p.cantidad)) errores.push('cantidad');\n  if (p.descripcion.length < 10) errores.push('descripcion');\n  if (!p.consentimiento) errores.push('consentimiento');\n  // Campo trampa lleno o formulario resuelto en menos de 3 segundos: casi siempre es un robot\n  const robot = una(b.sitio_web, 50) !== '' || !(Number(b.segundos) >= 3);\n  const fecha = new Intl.DateTimeFormat('es-MX', { timeZone: 'America/Hermosillo', dateStyle: 'long', timeStyle: 'short' }).format(ahora);\n  const html = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');\n  const mensaje = [\n    '🎬 NUEVO PROSPECTO | LEADMOTION',\n    `👤 Nombre: ${p.nombre}`,\n    `🏢 Profesión o empresa: ${p.empresa}`,\n    `📱 WhatsApp: ${p.whatsapp}`,\n    `🎥 Servicio: ${p.servicio}`,\n    `📦 Paquete: ${p.paquete ? `${p.paquete} (${p.cantidad})` : p.cantidad}`,\n    `💰 Presupuesto: ${p.presupuesto || 'No indicado'}`,\n    `📝 Proyecto: ${p.descripcion}`,\n    `📅 Fecha: ${fecha}`,\n    '🚀 Nuevo cliente potencial para LeadMotion.',\n  ].join('\\n');\n  const correo = `${mensaje}\\n\\nCorreo: ${p.correo || 'No indicado'}\\nRed social: ${p.red || 'No indicada'}\\nDuración por video: ${p.duracion || 'No indicada'}\\nFuente: ${p.fuente}${Object.keys(p.utm).length ? ` ${JSON.stringify(p.utm)}` : ''}\\nFolio: ${p.id}`;\n  return { valido: !errores.length && !robot, motivo: robot ? 'robot' : errores.length ? 'datos' : '', errores, p, telegram: html(mensaje), correo };\n}\n\nreturn [{ json: validarSolicitud($input.first().json.body, new Date()) }];"
+      }
+    },
+    {
+      "id": "-es-va-lida-",
+      "name": "¿Es válida?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        440,
+        300
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 2
+          },
+          "combinator": "and",
+          "conditions": [
+            {
+              "id": "c1",
+              "leftValue": "={{ $json.valido }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ]
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "rechazar",
+      "name": "Rechazar",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [
+        680,
+        480
+      ],
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ JSON.stringify({ ok: false, errores: $json.errores }) }}",
+        "options": {
+          "responseCode": 422
+        }
+      }
+    },
+    {
+      "id": "guardar-prospecto",
+      "name": "Guardar prospecto",
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.5,
+      "position": [
+        680,
+        220
+      ],
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "insert into prospectos (id, nombre, empresa, whatsapp, correo, red_social, servicio, cantidad, duracion, paquete, descripcion, presupuesto, fuente, utm, referencia, pagina, consentimiento)\nvalues ($1::uuid, $2, $3, $4, nullif($5,''), nullif($6,''), $7, $8, nullif($9,''), nullif($10,''), $11, nullif($12,''), $13, $14::jsonb, nullif($15,''), nullif($16,''), $17::boolean)\non conflict (id) do update set reintentos = prospectos.reintentos + 1\nreturning id, reintentos = 0 as nuevo",
+        "options": {
+          "queryReplacement": "={{ [$json.p.id, $json.p.nombre, $json.p.empresa, $json.p.whatsapp, $json.p.correo, $json.p.red, $json.p.servicio, $json.p.cantidad, $json.p.duracion, $json.p.paquete, $json.p.descripcion, $json.p.presupuesto, $json.p.fuente, JSON.stringify($json.p.utm), $json.p.referencia, $json.p.pagina, $json.p.consentimiento] }}"
+        }
+      },
+      "onError": "continueErrorOutput"
+    },
+    {
+      "id": "confirmar-al-sitio",
+      "name": "Confirmar al sitio",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [
+        920,
+        140
+      ],
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ JSON.stringify({ ok: true, id: $json.id }) }}",
+        "options": {
+          "responseCode": 200
+        }
+      }
+    },
+    {
+      "id": "avisar-error-al-sitio",
+      "name": "Avisar error al sitio",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [
+        920,
+        340
+      ],
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ JSON.stringify({ ok: false }) }}",
+        "options": {
+          "responseCode": 500
+        }
+      }
+    },
+    {
+      "id": "-es-nuevo-",
+      "name": "¿Es nuevo?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        1140,
+        140
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 2
+          },
+          "combinator": "and",
+          "conditions": [
+            {
+              "id": "c1",
+              "leftValue": "={{ $('Guardar prospecto').first().json.nuevo }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ]
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "destinos",
+      "name": "Destinos",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        1360,
+        120
+      ],
+      "parameters": {
+        "mode": "manual",
+        "duplicateItem": false,
+        "assignments": {
+          "assignments": [
+            {
+              "id": "d0",
+              "name": "chat_id",
+              "value": "CAMBIAR_CHAT_ID",
+              "type": "string"
+            },
+            {
+              "id": "d1",
+              "name": "correo_destino",
+              "value": "CAMBIAR_CORREO_DESTINO",
+              "type": "string"
+            },
+            {
+              "id": "d2",
+              "name": "correo_remitente",
+              "value": "CAMBIAR_CORREO_REMITENTE",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "aviso-por-telegram",
+      "name": "Aviso por Telegram",
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        1580,
+        20
+      ],
+      "parameters": {
+        "resource": "message",
+        "operation": "sendMessage",
+        "chatId": "={{ $json.chat_id }}",
+        "text": "={{ $('Validar solicitud').first().json.telegram }}",
+        "additionalFields": {
+          "parse_mode": "HTML",
+          "appendAttribution": false
+        }
+      },
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 3000,
+      "onError": "continueErrorOutput"
+    },
+    {
+      "id": "marcar-aviso-enviado",
+      "name": "Marcar aviso enviado",
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.5,
+      "position": [
+        1800,
+        0
+      ],
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "update prospectos set telegram_en = now() where id = $1::uuid",
+        "options": {
+          "queryReplacement": "={{ [$('Validar solicitud').first().json.p.id] }}"
+        }
+      },
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 3000,
+      "onError": "continueRegularOutput"
+    },
+    {
+      "id": "aviso-por-correo",
+      "name": "Aviso por correo",
+      "type": "n8n-nodes-base.emailSend",
+      "typeVersion": 2.1,
+      "position": [
+        1580,
+        240
+      ],
+      "parameters": {
+        "fromEmail": "={{ $json.correo_remitente }}",
+        "toEmail": "={{ $json.correo_destino }}",
+        "subject": "=Nuevo prospecto: {{ $('Validar solicitud').first().json.p.nombre }}, {{ $('Validar solicitud').first().json.p.cantidad }}",
+        "emailFormat": "text",
+        "text": "={{ $('Validar solicitud').first().json.correo }}",
+        "options": {
+          "appendAttribution": false
+        }
+      },
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 3000,
+      "onError": "continueRegularOutput"
+    }
+  ],
+  "connections": {
+    "Formulario del sitio": {
+      "main": [
+        [
+          {
+            "node": "Validar solicitud",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Validar solicitud": {
+      "main": [
+        [
+          {
+            "node": "¿Es válida?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "¿Es válida?": {
+      "main": [
+        [
+          {
+            "node": "Guardar prospecto",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Rechazar",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Guardar prospecto": {
+      "main": [
+        [
+          {
+            "node": "Confirmar al sitio",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Avisar error al sitio",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Confirmar al sitio": {
+      "main": [
+        [
+          {
+            "node": "¿Es nuevo?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "¿Es nuevo?": {
+      "main": [
+        [
+          {
+            "node": "Destinos",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        []
+      ]
+    },
+    "Destinos": {
+      "main": [
+        [
+          {
+            "node": "Aviso por Telegram",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Aviso por correo",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Aviso por Telegram": {
+      "main": [
+        [
+          {
+            "node": "Marcar aviso enviado",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        []
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "timezone": "America/Hermosillo",
+    "saveDataSuccessExecution": "none",
+    "saveDataErrorExecution": "all"
+  }
+}

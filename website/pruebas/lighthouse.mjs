@@ -1,0 +1,7 @@
+// Lighthouse móvil (3 corridas, mediana) y escritorio. Uso: npm run preview en otra terminal y luego node pruebas/lighthouse.mjs [url]
+import { execSync } from 'node:child_process'
+import fs from 'node:fs'
+const url = process.argv[2] || 'http://localhost:4173/'
+const corre = (n, x) => { const f = `pruebas/informes/${n}.json`; try { execSync(`npx lighthouse ${url} --quiet --output=json --output=html --output-path=pruebas/informes/${n} --chrome-flags="--headless=new" ${x}`, { stdio: 'pipe' }) } catch (e) { if (!/EPERM|rmSync|ENOTEMPTY/.test(String(e.stderr))) throw e } if (fs.existsSync(`pruebas/informes/${n}.report.json`)) fs.renameSync(`pruebas/informes/${n}.report.json`, f); const r = JSON.parse(fs.readFileSync(f)); const a = (k) => r.audits[k].displayValue; return { n, rend: Math.round(r.categories.performance.score * 100), acc: Math.round(r.categories.accessibility.score * 100), prac: Math.round(r.categories['best-practices'].score * 100), seo: Math.round(r.categories.seo.score * 100), FCP: a('first-contentful-paint'), LCP: a('largest-contentful-paint'), TBT: a('total-blocking-time'), CLS: a('cumulative-layout-shift'), peso: a('total-byte-weight'), mal: Object.values(r.audits).filter((x) => x.score !== null && x.score < 0.9 && ['binary', 'numeric', 'metricSavings'].includes(x.scoreDisplayMode)).map((x) => x.id).join(',') } }
+const r = [1, 2, 3].map((i) => corre(`movil-${i}`, '')); r.push(corre('escritorio', '--preset=desktop'))
+for (const x of r) console.log(JSON.stringify(x))

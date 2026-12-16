@@ -1,0 +1,38 @@
+# Cambios
+
+## 1.1.0, 15 de diciembre de 2026
+
+- Contacto directo por WhatsApp: todos los botones de cotizar abren la conversación con su mensaje escrito.
+- Formulario apagado con `FORMULARIO = false`. El código y el flujo de n8n se conservan.
+
+## 1.0.0, 15 de diciembre de 2026
+
+Primera versión completa, sin publicar.
+
+### Incluye
+- Logotipo, isotipo e icono originales.
+- Portafolio recuperado: 17 proyectos y un antes y después; 13 publicables y el resto a la espera de autorización.
+- Showreel de 34 segundos con música original, en horizontal y vertical.
+- Landing de una página: portada, showreel, portafolio con filtros, salud, antes y después, 8 servicios, beneficios, paquetes, proceso y formulario.
+- WhatsApp con mensajes según la sección, medición con consentimiento, SEO y datos estructurados.
+- Flujo de n8n, esquema de PostgreSQL y publicación manual en GitHub Pages.
+
+### Corregido durante las pruebas
+- Desborde horizontal en móvil que sacaba el menú de la pantalla.
+- Imágenes iniciales con ruta absoluta, que habrían fallado en GitHub Pages.
+- Foco que se perdía al cerrar un proyecto en pantallas táctiles.
+- Letras recortadas en los títulos del showreel y molar cortado en el borde del cuadro.
+- Botón flotante encima de los campos del formulario.
+
+### Resultados medidos (equipo local, Chrome)
+| Prueba | Resultado |
+|---|---|
+| Navegador, escritorio y móvil (`npm test`) | 44 de 44 |
+| Validación, Telegram y base de datos | 8 de 8 |
+| Lighthouse móvil, 3 corridas | 100 rendimiento, 100 accesibilidad, 100 prácticas, 100 SEO |
+| Lighthouse escritorio | 100 en las cuatro |
+| LCP móvil simulado | 1.5 a 1.7 s |
+
+**Sin probar:** el flujo no se ha ejecutado dentro de un n8n en marcha. Se comprobó su código de validación y su SQL contra un PostgreSQL embebido, y que todos los nodos, versiones y parámetros existen en `n8n-nodes-base` 3.6.3. Tampoco se han enviado mensajes reales de Telegram ni correos.
+
+Son mediciones de laboratorio contra un servidor local; en internet variarán según el hosting.
