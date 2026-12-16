@@ -1,6 +1,6 @@
 import { useLayoutEffect, useRef, useState } from 'react'
 import { categorias, proyectos, type Categoria } from '../config/portafolio'
-import { reducido, revelar, useEscena } from '../lib/movimiento'
+import { motor, reducido, revelar, useEscena } from '../lib/movimiento'
 import { Boton, Previa, useAcciones } from '../ui/piezas'
 
 const PRIMEROS = 8
@@ -20,6 +20,8 @@ export function Portafolio() {
   // Transición de filtros (técnica FLIP): lo que permanece se desliza a su sitio, lo nuevo entra por corte.
   usarEfecto(() => {
     if (!posiciones.current.size || reducido()) return
+    // La rejilla cambió de alto: las animaciones ligadas al scroll deben recalcular su posición.
+    void motor().then((m) => m.ScrollTrigger.refresh())
     ;[...rejilla.current!.children].forEach((n, i) => {
       const e = n as HTMLElement, a = posiciones.current.get(e.dataset.id!), b = e.getBoundingClientRect()
       const ops = { duration: 620, easing: 'cubic-bezier(.16,1,.3,1)', fill: 'backwards' as const }

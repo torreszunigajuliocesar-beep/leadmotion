@@ -28,17 +28,17 @@ const todos: Proyecto[] = [
   { id: 'motor-sin-aceite', nombre: '¿Qué le pasa a un motor sin aceite?', categorias: ['Motion graphics', 'Contenido educativo'], tecnicas: ['Visualización 3D', 'Motion graphics', 'Subtítulos dinámicos'], seg: 53, permiso: 'propio', texto: 'El interior de un motor, transparente, para ver el daño minuto a minuto.' },
   { id: 'pareja-sana', nombre: 'Tres gestos de una pareja sana', categorias: ['Motion graphics', 'Animación 2D', 'Odontología y salud'], tecnicas: ['Ilustración', 'Datos animados', 'Subtítulos dinámicos'], seg: 49, permiso: 'propio', texto: 'Psicología de pareja con metáforas visuales: un puente, una taza rota, una cuerda.' },
   { id: 'por-que-sentimos-miedo', nombre: '¿Por qué sentimos miedo?', categorias: ['Animación 3D', 'Contenido educativo', 'Odontología y salud'], tecnicas: ['Personajes 3D', 'Anatomía simplificada', 'Voces'], seg: 57, permiso: 'propio', texto: 'La amígdala, el corazón y una sombra en la pared: el miedo explicado para niños.' },
-  { id: 'de-mensajes-a-clientes', nombre: 'De mensajes a clientes', categorias: ['Marca personal', 'Motion graphics'], tecnicas: ['Edición a cámara', 'Pantalla dividida', 'Motion graphics', 'Color y audio'], seg: 40, permiso: 'pendiente', texto: 'Una toma con el celular convertida en pieza de marca personal, con gráficos que siguen el argumento.' },
-  { id: 'el-cliente-barato', nombre: 'El cliente barato', categorias: ['Marca personal', 'Motion graphics'], tecnicas: ['Edición a cámara', 'Ilustración animada', 'Subtítulos dinámicos'], seg: 78, permiso: 'pendiente', texto: 'Parte de una serie de diez videos con la misma identidad visual de principio a fin.' },
-  { id: 'sistema-de-prospeccion', nombre: 'Un sistema de prospección', categorias: ['Marca personal'], tecnicas: ['Edición a cámara', 'Rótulos animados', 'Subtítulos dinámicos'], seg: 66, permiso: 'pendiente', texto: 'Presentador a cámara con rótulos que resumen cada idea sin tapar el rostro.' },
+  { id: 'de-mensajes-a-clientes', nombre: 'De mensajes a clientes', categorias: ['Marca personal', 'Motion graphics'], tecnicas: ['Edición a cámara', 'Pantalla dividida', 'Motion graphics', 'Color y audio'], seg: 40, permiso: 'autorizado', texto: 'Una toma con el celular convertida en pieza de marca personal, con gráficos que siguen el argumento.' },
+  { id: 'el-cliente-barato', nombre: 'El cliente barato', categorias: ['Marca personal', 'Motion graphics'], tecnicas: ['Edición a cámara', 'Ilustración animada', 'Subtítulos dinámicos'], seg: 78, permiso: 'autorizado', texto: 'Parte de una serie de diez videos con la misma identidad visual de principio a fin.' },
+  { id: 'sistema-de-prospeccion', nombre: 'Un sistema de prospección', categorias: ['Marca personal'], tecnicas: ['Edición a cámara', 'Rótulos animados', 'Subtítulos dinámicos'], seg: 66, permiso: 'autorizado', texto: 'Presentador a cámara con rótulos que resumen cada idea sin tapar el rostro.' },
   { id: 'analisis-facial', nombre: 'Análisis facial', categorias: ['Odontología y salud', 'Motion graphics'], tecnicas: ['Rastreo de puntos', 'Trazos animados', 'Subtítulos dinámicos'], seg: 32, permiso: 'pendiente', texto: 'Proporciones del rostro dibujadas sobre una fotografía para explicar una valoración de ortodoncia.' },
 ]
 
 const orden = ['de-mensajes-a-clientes']
 export const proyectos = todos
   .filter((p) => REVISION || p.permiso !== 'pendiente')
-  .sort((a, b) => Number(orden.includes(b.id) && REVISION) - Number(orden.includes(a.id) && REVISION))
+  .sort((a, b) => Number(orden.includes(b.id)) - Number(orden.includes(a.id)))
 
-/** El comparador usa la grabación de un cliente: cambiar a 'autorizado' cuando exista el permiso por escrito. */
-export const permisoComparador: Proyecto['permiso'] = 'pendiente'
+/** El comparador usa la grabación de un cliente. Autorizado según confirmó el dueño del estudio el 16 de diciembre de 2026. */
+export const permisoComparador: Proyecto['permiso'] = 'autorizado'
 export const comparadorVisible = REVISION || (permisoComparador as string) !== 'pendiente'

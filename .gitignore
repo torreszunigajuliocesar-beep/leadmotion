@@ -16,8 +16,4 @@ dist-*/
 /website/pruebas/capturas/
 
 # Personas sin autorización por escrito. Quita la línea solo cuando exista el permiso.
-/website/public/media/p/de-mensajes-a-clientes/
-/website/public/media/p/el-cliente-barato/
-/website/public/media/p/sistema-de-prospeccion/
 /website/public/media/p/analisis-facial/
-/website/public/media/p/comparador/

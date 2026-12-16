@@ -1,5 +1,10 @@
 # Cambios
 
+## 1.2.0, 16 de diciembre de 2026
+
+- Se publican tres videos a cámara y el antes y después, con autorización confirmada por el dueño.
+- Corregido: al filtrar el portafolio, algunos títulos de más abajo tardaban en aparecer.
+
 ## 1.1.0, 15 de diciembre de 2026
 
 - Publicada en GitHub Pages: https://torreszunigajuliocesar-beep.github.io/leadmotion/
