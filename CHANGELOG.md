@@ -2,12 +2,14 @@
 
 ## 1.1.0, 15 de diciembre de 2026
 
+- Publicada en GitHub Pages: https://torreszunigajuliocesar-beep.github.io/leadmotion/
+- `npm run publicar` para actualizarla.
 - Contacto directo por WhatsApp: todos los botones de cotizar abren la conversación con su mensaje escrito.
 - Formulario apagado con `FORMULARIO = false`. El código y el flujo de n8n se conservan.
 
 ## 1.0.0, 15 de diciembre de 2026
 
-Primera versión completa, sin publicar.
+Primera versión completa.
 
 ### Incluye
 - Logotipo, isotipo e icono originales.

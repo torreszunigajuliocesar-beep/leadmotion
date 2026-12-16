@@ -2,6 +2,8 @@
 
 Landing page para captar clientes de paquetes de video. «Tú grabas. Nosotros hacemos que destaques.»
 
+**En línea:** https://torreszunigajuliocesar-beep.github.io/leadmotion/
+
 ## Verla en tu computadora
 
 ```powershell
@@ -15,6 +17,7 @@ npm run dev
 | `npm run dev` | Desarrollo. Muestra también los trabajos sin autorización, con su sello. |
 | `npm run build:revision` y `npm run preview:revision` | Versión interna completa en http://localhost:4174, marcada como no indexable. |
 | `npm run build` y `npm run preview` | Versión publicable en http://localhost:4173. Excluye y borra lo que no tiene permiso. |
+| `npm run publicar` | Compila la versión pública y actualiza la página en internet. |
 | `npm run pendientes` | Lista de datos que faltan. |
 | `npm test` | Pruebas de navegador en escritorio y móvil (requiere Chrome). |
 | `node pruebas/contacto.mjs` | Comprueba que cada botón abre WhatsApp (con `npm run preview:revision` abierto). |

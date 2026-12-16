@@ -9,6 +9,7 @@
     "build:revision": "node scripts/construir.mjs --revision",
     "preview": "vite preview --port 4173",
     "preview:revision": "vite preview --port 4174 --outDir dist-revision",
+    "publicar": "bash scripts/publicar.sh",
     "pendientes": "node scripts/pendientes.mjs",
     "lint": "oxlint",
     "test": "node pruebas/e2e.mjs"

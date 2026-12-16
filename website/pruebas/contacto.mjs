@@ -6,7 +6,7 @@ const NUM = /WHATSAPP = '(\d+)'/.exec(fs.readFileSync('src/config/sitio.ts', 'ut
 const nav = await chromium.launch({ channel: 'chrome' }); let mal = 0
 for (const [modo, width, height, movil] of [['escritorio', 1440, 900, false], ['móvil', 390, 844, true]]) {
   const ctx = await nav.newContext({ viewport: { width, height }, isMobile: movil, hasTouch: movil }), abiertos = []
-  await ctx.route((u) => u.hostname !== 'localhost', (r) => { abiertos.push(r.request().url()); return r.fulfill({ body: 'ok' }) })
+  await ctx.route((u) => u.hostname === 'wa.me', (r) => { abiertos.push(r.request().url()); return r.fulfill({ body: 'ok' }) })
   const p = await ctx.newPage(), errores = []; p.on('pageerror', (e) => errores.push(e.message)); p.on('console', (m) => m.type() === 'error' && errores.push(m.text()))
   await p.goto(url); await p.waitForTimeout(1500)
   const prueba = async (n, loc, texto) => { const a = abiertos.length; await loc.click(); for (let i = 0; i < 30 && abiertos.length === a; i++) await p.waitForTimeout(100); const u = abiertos[a] ? new URL(abiertos[a]) : null, m = u?.searchParams.get('text') ?? ''; const ok = u?.hostname === 'wa.me' && u.pathname === `/${NUM}` && m.includes(texto) && abiertos.length === a + 1; if (!ok) mal++; console.log(ok ? '  ok ' : '  FALLA', modo, n, '->', m) }

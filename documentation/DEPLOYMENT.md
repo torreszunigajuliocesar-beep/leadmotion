@@ -26,6 +26,11 @@ Orden del flujo: recibe, valida otra vez en el servidor (campo trampa, tiempo m�
 Si cambias `validar.js`, ejecuta `node automation/construir.mjs` y vuelve a importar.
 
 ## 4. GitHub Pages
+
+**Publicado en** https://torreszunigajuliocesar-beep.github.io/leadmotion/ desde la rama `gh-pages`. Para actualizarlo: `npm run publicar` dentro de `website`. La dirección se toma de `VITE_SITE_URL` en `website/.env.local`.
+
+Lo siguiente es una alternativa, por si prefieres publicar con GitHub Actions:
+
 El flujo `.github/workflows/deploy.yml` solo corre cuando tú lo inicias.
 
 1. Crea el repositorio con el contenido de `LEADMOTION/`. `.gitignore` deja fuera los masters, el inventario y los videos de personas sin autorización. Revisa `git status` antes del primer commit.
