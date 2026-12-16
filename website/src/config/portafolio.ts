@@ -31,7 +31,7 @@ const todos: Proyecto[] = [
   { id: 'de-mensajes-a-clientes', nombre: 'De mensajes a clientes', categorias: ['Marca personal', 'Motion graphics'], tecnicas: ['Edición a cámara', 'Pantalla dividida', 'Motion graphics', 'Color y audio'], seg: 40, permiso: 'autorizado', texto: 'Una toma con el celular convertida en pieza de marca personal, con gráficos que siguen el argumento.' },
   { id: 'el-cliente-barato', nombre: 'El cliente barato', categorias: ['Marca personal', 'Motion graphics'], tecnicas: ['Edición a cámara', 'Ilustración animada', 'Subtítulos dinámicos'], seg: 78, permiso: 'autorizado', texto: 'Parte de una serie de diez videos con la misma identidad visual de principio a fin.' },
   { id: 'sistema-de-prospeccion', nombre: 'Un sistema de prospección', categorias: ['Marca personal'], tecnicas: ['Edición a cámara', 'Rótulos animados', 'Subtítulos dinámicos'], seg: 66, permiso: 'autorizado', texto: 'Presentador a cámara con rótulos que resumen cada idea sin tapar el rostro.' },
-  { id: 'analisis-facial', nombre: 'Análisis facial', categorias: ['Odontología y salud', 'Motion graphics'], tecnicas: ['Rastreo de puntos', 'Trazos animados', 'Subtítulos dinámicos'], seg: 32, permiso: 'pendiente', texto: 'Proporciones del rostro dibujadas sobre una fotografía para explicar una valoración de ortodoncia.' },
+  { id: 'analisis-facial', nombre: 'Análisis facial', categorias: ['Odontología y salud', 'Motion graphics'], tecnicas: ['Rastreo de puntos', 'Trazos animados', 'Subtítulos dinámicos'], seg: 32, permiso: 'autorizado', texto: 'Proporciones del rostro dibujadas sobre una fotografía para explicar una valoración de ortodoncia.' },
 ]
 
 const orden = ['de-mensajes-a-clientes']
