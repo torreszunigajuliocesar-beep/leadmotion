@@ -31,7 +31,7 @@ jobs:
       # Settings > Secrets and variables > Actions > Variables. Son valores públicos, no secretos.
       - run: npm run build
         env:
-          VITE_SITE_URL: ${{ vars.VITE_SITE_URL }}
+          VITE_SITE_URL: ${{ vars.VITE_SITE_URL || 'https://torreszunigajuliocesar-beep.github.io/leadmotion' }}
           VITE_WHATSAPP: ${{ vars.VITE_WHATSAPP }}
           VITE_WEBHOOK_URL: ${{ vars.VITE_WEBHOOK_URL }}
           VITE_GA_ID: ${{ vars.VITE_GA_ID }}
