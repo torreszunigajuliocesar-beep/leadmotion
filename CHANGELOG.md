@@ -1,5 +1,11 @@
 # Cambios
 
+## 1.4.0, 22 de diciembre de 2026
+
+- Cinco clips en el estilo propio «Papel vivo»: café, avión, viaje, mente y papeleo. Todos son piezas de muestra.
+- Categoría nueva en el portafolio: Animación en papel.
+- `escenas3d/papel.py` (motor del estilo), `audio_papel.py` (sonido sincronizado) y `montar_papel.sh`.
+
 ## 1.3.0, 22 de diciembre de 2026
 
 - Tres piezas 3D de muestra del estudio: «Del plano a la casa», «Por dentro de un reductor» y «Una sala, tres propuestas».

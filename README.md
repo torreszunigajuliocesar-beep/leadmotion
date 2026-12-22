@@ -43,7 +43,7 @@ Un valor en `null` es un dato pendiente: la página funciona sin él y no lo inv
 - `automation/` flujo de n8n, validación y esquema de la base de datos
 - `branding/` logotipo, isotipo e icono en SVG
 - `portfolio/` copias maestras por categoría (los originales no se tocaron)
-- `escenas3d/` piezas 3D para profesionistas: `bash cola.sh escena` renderiza en Blender y `bash montar.sh escena` agrega títulos y música
+- `escenas3d/` piezas 3D para profesionistas: `bash cola.sh escena` renderiza en Blender y `bash montar.sh escena` agrega títulos y música. Clips de papel: `papel_*.py`, `audio_papel.py` y `montar_papel.sh`
 - `showreel/` proyecto Remotion del showreel y su música original
 - `documentation/` guías
 

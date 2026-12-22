@@ -6,7 +6,7 @@ import { conexionLenta, reducido } from '../lib/movimiento'
 import { Boton, useAcciones } from '../ui/piezas'
 
 const PASO = 16 // grados entre tarjetas
-const ORDEN = ['del-plano-a-la-casa', 'de-mensajes-a-clientes', 'cerebro-dormir', 'por-dentro-de-un-reductor', 'autos-mas-rapidos', 'una-sala-tres-propuestas', 'relampago', 'carita-de-perro', 'anatomia-molar', 'sumar-del-1-al-10', 'family-fighters', 'luma', 'respiracion-bucal', 'tu-mejor-ano', 'por-que-sentimos-miedo']
+const ORDEN = ['un-libro-un-viaje', 'de-mensajes-a-clientes', 'del-plano-a-la-casa', 'lo-que-hay-dentro', 'cerebro-dormir', 'por-dentro-de-un-reductor', 'una-hoja-un-cafe', 'autos-mas-rapidos', 'la-idea-que-despega', 'una-sala-tres-propuestas', 'relampago', 'carita-de-perro', 'anatomia-molar', 'sumar-del-1-al-10', 'family-fighters', 'luma', 'respiracion-bucal', 'tu-mejor-ano', 'por-que-sentimos-miedo']
 const grados = (i: number, n: number, giro: number) => { const v = n * PASO; return ((((i * PASO + giro + v / 2) % v) + v) % v) - v / 2 }
 const lugar = (a: number) => `rotateY(${(-a).toFixed(2)}deg) translateZ(calc(var(--radio) * -1))`
 

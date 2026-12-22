@@ -8,7 +8,7 @@ await Promise.all([['esc', 1440, 900], ['mov', 390, 844]].map(async ([m, width, 
   await p.goto(url); await p.waitForTimeout(3000)
   const no = p.locator('.consentimiento button'); if (await no.count()) await no.last().click()
   await p.screenshot({ path: `${dir}/3d-${m}-portada.png` })
-  await p.locator('.filtros').scrollIntoViewIfNeeded(); await p.locator('#trabajo button', { hasText: 'Arquitectura e ingeniería' }).first().click(); await p.waitForTimeout(1500)
+  await p.locator('.filtros').scrollIntoViewIfNeeded(); await p.locator('#trabajo button', { hasText: process.argv[4] || 'Arquitectura e ingeniería' }).first().click(); await p.waitForTimeout(1500)
   const n = await p.locator('#trabajo .tarjeta-nombre').allTextContents()
   await p.locator('#trabajo .tarjeta-nombre').first().scrollIntoViewIfNeeded(); await p.waitForTimeout(1200); await p.screenshot({ path: `${dir}/3d-${m}-portafolio.png` })
   for (const [i, t] of n.entries()) {

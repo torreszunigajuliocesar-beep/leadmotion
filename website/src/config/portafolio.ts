@@ -1,6 +1,6 @@
 import { REVISION } from './sitio'
 
-export const categorias = ['Marca personal', 'Odontología y salud', 'Arquitectura e ingeniería', 'Motion graphics', 'Animación 2D', 'Animación 3D', 'Publicidad', 'Contenido educativo'] as const
+export const categorias = ['Marca personal', 'Odontología y salud', 'Animación en papel', 'Arquitectura e ingeniería', 'Motion graphics', 'Animación 2D', 'Animación 3D', 'Publicidad', 'Contenido educativo'] as const
 export type Categoria = (typeof categorias)[number]
 
 /**
@@ -15,6 +15,11 @@ export interface Proyecto {
 }
 
 const todos: Proyecto[] = [
+  { id: 'una-hoja-un-cafe', nombre: 'Una hoja, un café', categorias: ['Animación en papel', 'Animación 3D', 'Publicidad'], tecnicas: ['Hoja que se transforma', 'Teatro de papel', 'Stop motion digital', 'Sonido sincronizado'], seg: 12, permiso: 'propio', texto: 'Pieza de muestra para cafeterías y restaurantes: una hoja se enrolla, se vuelve vaso y termina en un café servido.' },
+  { id: 'la-idea-que-despega', nombre: 'La idea que despega', categorias: ['Animación en papel', 'Animación 3D', 'Publicidad', 'Motion graphics'], tecnicas: ['Papel que se dobla', 'Parallax', 'Stop motion digital', 'Sonido sincronizado'], seg: 12, permiso: 'propio', texto: 'Pieza de muestra para emprendedores: una bola de papel se alisa, se dobla en avión y vuela sobre la ciudad.' },
+  { id: 'un-libro-un-viaje', nombre: 'Un libro, un viaje', categorias: ['Animación en papel', 'Animación 3D', 'Publicidad'], tecnicas: ['Libro desplegable', 'Capas de papel', 'Stop motion digital', 'Sonido sincronizado'], seg: 12, permiso: 'propio', texto: 'Pieza de muestra para agencias de viajes y hoteles: un libro se abre y levanta una playa completa.' },
+  { id: 'lo-que-hay-dentro', nombre: 'Lo que hay dentro', categorias: ['Animación en papel', 'Animación 3D', 'Odontología y salud'], tecnicas: ['Papel por capas', 'Profundidad real', 'Stop motion digital', 'Sonido sincronizado'], seg: 12, permiso: 'propio', texto: 'Pieza de muestra para psicología y bienestar: las capas se abren una a una y dentro crece un jardín.' },
+  { id: 'del-papeleo-al-orden', nombre: 'Del papeleo al orden', categorias: ['Animación en papel', 'Animación 3D', 'Publicidad', 'Motion graphics'], tecnicas: ['Papeles en vuelo', 'Rótulos de papel', 'Stop motion digital', 'Sonido sincronizado'], seg: 12, permiso: 'propio', texto: 'Pieza de muestra para contadores y abogados: decenas de hojas sueltas terminan ordenadas en tres pilas.' },
   { id: 'del-plano-a-la-casa', nombre: 'Del plano a la casa', categorias: ['Arquitectura e ingeniería', 'Animación 3D', 'Publicidad'], tecnicas: ['Modelado 3D', 'Construcción animada', 'Iluminación de día a noche', 'Música original'], seg: 17, permiso: 'propio', texto: 'Pieza de muestra para arquitectos e inmobiliarias: el plano se dibuja, los muros suben, entran los materiales y se encienden las luces.' },
   { id: 'una-sala-tres-propuestas', nombre: 'Una sala, tres propuestas', categorias: ['Arquitectura e ingeniería', 'Animación 3D', 'Publicidad'], tecnicas: ['Modelado 3D', 'Cambio de materiales', 'Iluminación de día a noche', 'Diseño sonoro'], seg: 17, permiso: 'propio', texto: 'Pieza de muestra para interioristas: la sala se amuebla sola y un barrido de luz cambia toda la paleta en segundos.' },
   { id: 'anatomia-molar', nombre: 'Anatomía de un molar', categorias: ['Odontología y salud', 'Animación 3D', 'Contenido educativo'], tecnicas: ['Modelado 3D', 'Corte anatómico', 'Rótulos anclados'], seg: 17, permiso: 'propio', texto: 'Un molar que gira, se abre y muestra esmalte, dentina y pulpa con rótulos que siguen cada estructura.' },
