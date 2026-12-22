@@ -1,5 +1,11 @@
 # Cambios
 
+## 1.3.0, 22 de diciembre de 2026
+
+- Tres piezas 3D de muestra del estudio: «Del plano a la casa», «Por dentro de un reductor» y «Una sala, tres propuestas».
+- Categoría nueva en el portafolio: Arquitectura e ingeniería.
+- `escenas3d/`: escenas de Blender en Python, música original y montaje automático.
+
 ## 1.2.0, 16 de diciembre de 2026
 
 - Se publican tres videos a cámara y el antes y después, con autorización confirmada por el dueño.

@@ -14,3 +14,4 @@ dist-*/
 /documentation/PORTFOLIO_INVENTORY.md
 /website/pruebas/informes/
 /website/pruebas/capturas/
+__pycache__/

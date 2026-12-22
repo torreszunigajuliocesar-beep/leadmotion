@@ -8,6 +8,7 @@ import http from 'node:http'
 import path from 'node:path'
 import { servidor } from './servidor-prospectos.mjs'
 
+const FICHAS = (fs.readFileSync('src/config/portafolio.ts', 'utf8').match(/^  \{ id: /gm) || []).length
 const NUM = '520000000000', DIR = 'dist-prueba', BASE = '/leadmotion/' // subruta, como en GitHub Pages
 if (!process.argv.includes('--sin-compilar')) execSync(`node scripts/construir.mjs --revision --salida=${DIR}`, { stdio: 'ignore', env: { ...process.env, VITE_FORMULARIO: 'si', VITE_WHATSAPP: NUM, VITE_WEBHOOK_URL: 'http://localhost:5678/prueba', VITE_GA_ID: 'G-PRUEBA', VITE_META_PIXEL_ID: '000' } })
 const tipos = { '.html': 'text/html', '.js': 'text/javascript', '.mp4': 'video/mp4', '.webp': 'image/webp', '.svg': 'image/svg+xml', '.woff2': 'font/woff2', '.jpg': 'image/jpeg', '.png': 'image/png', '.webmanifest': 'application/manifest+json' }
@@ -48,7 +49,7 @@ for (const [modo, width, height, movil] of [['escritorio', 1440, 900, false], ['
     await p.getByRole('button', { name: 'Silenciar' }).first().click(); await p.getByRole('button', { name: 'Pausar showreel' }).click(); await p.waitForTimeout(200); es(await v.evaluate((x) => x.paused), 'no pausa')
   })
   await ok('portafolio: filtros y ver todos', async () => {
-    await ir('#trabajo'); const t = p.locator('.rejilla > li'); es(await t.count() === 8, 'inicio'); await p.getByRole('button', { name: /VER LOS/ }).click(); const todos = await t.count(); es(todos === 17, `todos ${todos}`)
+    await ir('#trabajo'); const t = p.locator('.rejilla > li'); es(await t.count() === 8, 'inicio'); await p.getByRole('button', { name: /VER LOS/ }).click(); const todos = await t.count(); es(todos === FICHAS, `todos ${todos}`)
     const b = p.locator('.filtros button'); for (let i = 1; i < await b.count(); i++) { await b.nth(i).click(); await p.waitForTimeout(150); const n = await t.count(); es(n > 0 && n < todos && await b.nth(i).getAttribute('aria-pressed') === 'true', `filtro ${i}: ${n}`) }
     await b.first().click()
   })

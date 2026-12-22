@@ -15,7 +15,7 @@
 | Dirección creativa | Coherencia de marca y copys | `branding/`, `documentation/BRAND_GUIDELINES.md` |
 | Diseño de interfaz | Componentes, móvil, accesibilidad | `website/src/estilos.css`, `website/src/ui/` |
 | Desarrollo | Secciones, rendimiento, SEO | `website/src/`, `website/scripts/construir.mjs` |
-| Motion | Showreel, secuencias, transiciones | `showreel/`, `website/scripts/secuencia_molar.py` |
+| Motion | Showreel, secuencias, transiciones | `showreel/`, `escenas3d/`, `website/scripts/secuencia_molar.py` |
 | Portafolio | Selección, compresión, permisos | `portfolio/fuentes.json`, `website/src/config/portafolio.ts` |
 | Automatización | Webhook, base, avisos | `automation/` |
 | Calidad | Pruebas antes de entregar | `website/pruebas/` |

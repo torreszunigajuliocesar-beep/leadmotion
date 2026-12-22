@@ -1,6 +1,6 @@
 import { REVISION } from './sitio'
 
-export const categorias = ['Marca personal', 'Odontología y salud', 'Motion graphics', 'Animación 2D', 'Animación 3D', 'Publicidad', 'Contenido educativo'] as const
+export const categorias = ['Marca personal', 'Odontología y salud', 'Arquitectura e ingeniería', 'Motion graphics', 'Animación 2D', 'Animación 3D', 'Publicidad', 'Contenido educativo'] as const
 export type Categoria = (typeof categorias)[number]
 
 /**
@@ -15,8 +15,11 @@ export interface Proyecto {
 }
 
 const todos: Proyecto[] = [
+  { id: 'del-plano-a-la-casa', nombre: 'Del plano a la casa', categorias: ['Arquitectura e ingeniería', 'Animación 3D', 'Publicidad'], tecnicas: ['Modelado 3D', 'Construcción animada', 'Iluminación de día a noche', 'Música original'], seg: 17, permiso: 'propio', texto: 'Pieza de muestra para arquitectos e inmobiliarias: el plano se dibuja, los muros suben, entran los materiales y se encienden las luces.' },
+  // { id: 'una-sala-tres-propuestas', nombre: 'Una sala, tres propuestas', categorias: ['Arquitectura e ingeniería', 'Animación 3D', 'Publicidad'], tecnicas: ['Modelado 3D', 'Cambio de materiales', 'Iluminación de día a noche', 'Diseño sonoro'], seg: 17, permiso: 'propio', texto: 'Pieza de muestra para interioristas: la sala se amuebla sola y un barrido de luz cambia toda la paleta en segundos.' },
   { id: 'anatomia-molar', nombre: 'Anatomía de un molar', categorias: ['Odontología y salud', 'Animación 3D', 'Contenido educativo'], tecnicas: ['Modelado 3D', 'Corte anatómico', 'Rótulos anclados'], seg: 17, permiso: 'propio', texto: 'Un molar que gira, se abre y muestra esmalte, dentina y pulpa con rótulos que siguen cada estructura.' },
   { id: 'respiracion-bucal', nombre: 'Respiración bucal en niños', categorias: ['Odontología y salud', 'Animación 3D', 'Contenido educativo'], tecnicas: ['Personaje 3D', 'Diagramas animados', 'Subtítulos dinámicos', 'Diseño sonoro'], seg: 68, permiso: 'propio', texto: 'Pieza de muestra para una clínica: tres señales que un padre puede reconocer en casa. El paciente es un personaje 3D.' },
+  { id: 'por-dentro-de-un-reductor', nombre: 'Por dentro de un reductor', categorias: ['Arquitectura e ingeniería', 'Animación 3D', 'Contenido educativo'], tecnicas: ['Modelado mecánico', 'Despiece animado', 'Rótulos anclados', 'Diseño sonoro'], seg: 17, permiso: 'propio', texto: 'Pieza de muestra para ingenieros y fabricantes: un reductor planetario 4:1 se desarma, muestra cómo engrana y vuelve a cerrar.' },
   { id: 'family-fighters', nombre: 'Family Fighters', categorias: ['Publicidad', 'Animación 2D'], tecnicas: ['Animación de personajes', 'Guion publicitario', 'Voz y efectos'], seg: 21, permiso: 'propio', texto: 'Anuncio de 21 segundos para un videojuego personalizado: una abuela, una chancla y una revancha.' },
   { id: 'cerebro-dormir', nombre: '¿Tu cerebro se apaga al dormir?', categorias: ['Animación 3D', 'Contenido educativo', 'Odontología y salud'], tecnicas: ['Personajes 3D', 'Iluminación', 'Voces', 'Subtítulos dinámicos'], seg: 57, permiso: 'propio', texto: 'Qué hace el cerebro mientras duermes, contado por dos personajes para verse en familia.' },
   { id: 'autos-mas-rapidos', nombre: 'Los autos más rápidos', categorias: ['Motion graphics', 'Animación 3D'], tecnicas: ['3D estilizado', 'Datos animados', 'Subtítulos dinámicos', 'Diseño sonoro'], seg: 84, permiso: 'propio', texto: 'Una clasificación de récords en la que cada cifra entra con su auto en movimiento.' },
