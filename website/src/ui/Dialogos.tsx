@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react'
 import { ChevronLeft, ChevronRight, X } from 'lucide-react'
-import { proyectos } from '../config/portafolio'
+import { proyectos, videosProceso } from '../config/portafolio'
 import { REVISION, medio, sitio } from '../config/sitio'
 import { cargarMedicion, consentimiento, decidir, medir, requiereConsentimiento } from '../lib/analitica'
 import { conexionLenta } from '../lib/movimiento'
@@ -23,7 +23,7 @@ function Dialogo({ abierto, cerrar, titulo, className = '', children }: { abiert
 
 export function Visor({ id, lista, ir, cerrar }: { id: string | null; lista: string[]; ir: (id: string) => void; cerrar: () => void }) {
   const { cotizar } = useAcciones()
-  const p = proyectos.find((x) => x.id === id)
+  const delProceso = videosProceso.find((x) => x.id === id), p = delProceso ?? proyectos.find((x) => x.id === id)
   const i = id ? lista.indexOf(id) : -1
   const otro = (s: number) => ir(lista[(i + s + lista.length) % lista.length])
   const contado = useRef('')
@@ -43,12 +43,12 @@ export function Visor({ id, lista, ir, cerrar }: { id: string | null; lista: str
             <p className="text-[15px] text-gris">{p.categorias.join(', ')}</p>
             <h2 className="mt-3 font-sora text-[clamp(1.8rem,3.6vw,3.2rem)] font-bold leading-[1.02] tracking-[-.045em]">{p.nombre}</h2>
             <p className="parrafo mt-5">{p.texto}</p>
-            <h3 className="mt-8 text-[15px] font-semibold">Técnicas utilizadas</h3>
-            <ul className="mt-3 flex flex-wrap gap-2">{p.tecnicas.map((t) => <li key={t} className="border border-white/20 px-3 py-1.5 text-[14px]">{t}</li>)}</ul>
+            {p.tecnicas.length > 0 && <><h3 className="mt-8 text-[15px] font-semibold">Técnicas utilizadas</h3>
+            <ul className="mt-3 flex flex-wrap gap-2">{p.tecnicas.map((t) => <li key={t} className="border border-white/20 px-3 py-1.5 text-[14px]">{t}</li>)}</ul></>}
             {p.permiso === 'pendiente' && <p className="mt-6 border-l-[3px] border-lima pl-4 text-[14px] text-gris">Solo visible en revisión: falta la autorización de la persona que aparece.</p>}
             <div className="mt-9 flex flex-wrap items-center gap-3">
-              <Boton onClick={() => { cerrar(); cotizar({ mensaje: `Hola, vi el proyecto «${p.nombre}» en el portafolio de LeadMotion y me interesa algo parecido. Me gustaría recibir una cotización.` }) }}>QUIERO ALGO ASÍ</Boton>
-              {lista.length > 1 && <div className="flex gap-2"><button type="button" className="redondo" aria-label="Proyecto anterior" onClick={() => otro(-1)}><ChevronLeft size={20} /></button><button type="button" className="redondo" aria-label="Proyecto siguiente" onClick={() => otro(1)}><ChevronRight size={20} /></button></div>}
+              <Boton onClick={() => { cerrar(); cotizar({ mensaje: delProceso ? 'Hola, vi cómo trabajan en LeadMotion y quiero contarles mi idea para recibir una cotización.' : `Hola, vi el proyecto «${p.nombre}» en el portafolio de LeadMotion y me interesa algo parecido. Me gustaría recibir una cotización.` }) }}>{delProceso ? 'CONTAR MI IDEA' : 'QUIERO ALGO ASÍ'}</Boton>
+              {lista.length > 1 && <div className="flex gap-2"><button type="button" className="redondo" aria-label={delProceso ? 'Video anterior' : 'Proyecto anterior'} onClick={() => otro(-1)}><ChevronLeft size={20} /></button><button type="button" className="redondo" aria-label={delProceso ? 'Video siguiente' : 'Proyecto siguiente'} onClick={() => otro(1)}><ChevronRight size={20} /></button></div>}
             </div>
           </div>
         </div>

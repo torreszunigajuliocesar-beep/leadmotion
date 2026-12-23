@@ -2,6 +2,8 @@ import type { ReactNode } from 'react'
 import { Check, Music2, Type, Video } from 'lucide-react'
 import { medio } from '../config/sitio'
 import { revelar, useEscena } from '../lib/movimiento'
+import { videosProceso } from '../config/portafolio'
+import { Previa, useAcciones } from '../ui/piezas'
 
 const M = ({ id, c = '' }: { id: string; c?: string }) => <img src={medio(`p/${id}/mini.webp`)} alt="" width={90} height={160} loading="lazy" className={c} />
 
@@ -41,6 +43,7 @@ const pasos: [string, string, string, ReactNode][] = [
   ['04', 'RECIBE TUS VIDEOS', 'Obtén tus videos profesionales listos para publicar.', <Recibe />],
 ]
 export function Proceso() {
+  const { abrirProyecto } = useAcciones()
   const ref = useEscena<HTMLElement>((m, raiz) => {
     revelar(m, raiz)
     raiz.querySelectorAll<HTMLElement>('.paso').forEach((el) => m.ScrollTrigger.create({ trigger: el, start: 'top 95%', end: 'bottom 5%', toggleClass: 'es-activo' }))
@@ -57,6 +60,23 @@ export function Proceso() {
             </li>
           ))}
         </ol>
+        <div className="mira">
+          <div className="mira-texto">
+            <h3>TÚ TIENES LA ÚLTIMA PALABRA.</h3>
+            <p className="parrafo mt-4">Te escuchamos, editamos según tu objetivo y revisas el resultado. Lo apruebas o hacemos cambios.</p>
+          </div>
+          <ul className="mira-lista">
+            {videosProceso.map((v, i) => (
+              <li key={v.id}>
+                <button type="button" className="tarjeta" onClick={() => abrirProyecto(v.id, videosProceso.map((x) => x.id))}>
+                  <Previa p={v} tam={i ? 'mini' : 'poster'} />
+                  <span className="tarjeta-pie"><span className="tarjeta-nombre">{v.nombre}</span></span>
+                  <span className="sr-only">, ver video</span>
+                </button>
+              </li>
+            ))}
+          </ul>
+        </div>
       </div>
     </section>
   )

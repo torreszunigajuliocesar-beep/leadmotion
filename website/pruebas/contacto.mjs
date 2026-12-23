@@ -15,6 +15,7 @@ for (const [modo, width, height, movil] of [['escritorio', 1440, 900, false], ['
   await prueba('portada', b('.hero', 'COTIZAR MIS VIDEOS'), 'portafolio')
   await prueba('flotante', p.locator('.flotante'), 'portafolio')
   await p.locator('.tarjeta').first().click(); await prueba('proyecto', b('.visor', 'QUIERO ALGO ASÍ'), 'algo parecido')
+  await p.locator('.mira .tarjeta').first().click(); await prueba('proceso', b('.visor', 'CONTAR MI IDEA'), 'contarles mi idea')
   await prueba('salud', p.getByRole('button', { name: 'QUIERO VIDEOS PARA MI CONSULTORIO' }).locator('visible=true'), 'consultorio')
   for (let i = 0; i < 8; i++) { const s = p.locator('.servicio').nth(i); await prueba(`servicio ${i + 1}`, s.getByRole('button'), await s.locator('h3').textContent()) }
   for (const [i, n] of [1, 4, 8, 12].entries()) await prueba(`paquete ${n}`, p.locator('.paquete').nth(i).getByRole('button'), `LeadMotion de ${n} video`)

@@ -54,7 +54,7 @@ export function EnlaceWhatsApp({ mensaje, className, children, origen }: { mensa
 }
 
 /** Miniatura que se convierte en video al pasar el cursor o, en celular, al quedar centrada. */
-export function Previa({ p, auto = false, className = '', tam = 'mini' }: { p: Proyecto; auto?: boolean; className?: string; tam?: 'mini' | 'poster' }) {
+export function Previa({ p, auto = false, className = '', tam = 'mini' }: { p: Pick<Proyecto, 'id' | 'permiso'>; auto?: boolean; className?: string; tam?: 'mini' | 'poster' }) {
   const ref = useRef<HTMLDivElement>(null), vid = useRef<HTMLVideoElement>(null)
   const [viva, setViva] = useState(false), [lista, setLista] = useState(false), [toca, setToca] = useState(false)
   useEffect(() => setToca(tactil()), [])

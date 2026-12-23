@@ -50,3 +50,14 @@ export const proyectos = todos
 /** El comparador usa la grabación de un cliente. Autorizado según confirmó el dueño del estudio el 16 de diciembre de 2026. */
 export const permisoComparador: Proyecto['permiso'] = 'autorizado'
 export const comparadorVisible = REVISION || (permisoComparador as string) !== 'pendiente'
+
+/** Videos que explican cómo trabaja el estudio. Van en la sección del proceso, no en el portafolio: no son trabajos. */
+export type VideoProceso = Omit<Proyecto, 'categorias'> & { categorias: string[] }
+const deProceso = (id: string, nombre: string, texto: string): VideoProceso => ({ id, nombre, texto, categorias: ['Nuestro proceso'], tecnicas: [], seg: 15, permiso: 'propio' })
+export const videosProceso = [
+  deProceso('asi-trabajamos', 'Así trabajamos', 'Te escuchamos, editamos según tu objetivo, revisas el resultado y lo apruebas o hacemos cambios.'),
+  deProceso('te-escuchamos', 'Te escuchamos', 'Nos cuentas qué buscas y de ahí salen el objetivo, el tema y el estilo de tu video.'),
+  deProceso('tu-objetivo-dirige', 'Tu objetivo dirige la edición', 'El mismo material cambia según lo que quieras lograr: vender, explicar o inspirar.'),
+  deProceso('tu-revisas', 'Tú revisas', 'Señalas lo que quieres ajustar y el video cambia contigo.'),
+  deProceso('tu-apruebas', 'Tú apruebas', 'Si algo no te convence, hacemos los cambios. Tú tienes la última palabra.'),
+]

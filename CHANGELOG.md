@@ -1,5 +1,10 @@
 # Cambios
 
+## 1.5.0, 22 de diciembre de 2026
+
+- Cinco videos sobre cómo trabaja el estudio, ambientados en la propia página: «Así trabajamos», «Te escuchamos», «Tu objetivo dirige la edición», «Tú revisas» y «Tú apruebas». Están en la sección del proceso, fuera del portafolio.
+- `showreel/pagina.mjs`, `showreel/src/Pagina.tsx` y `escenas3d/audio_pagina.py` los generan.
+
 ## 1.4.0, 22 de diciembre de 2026
 
 - Cinco clips en el estilo propio «Papel vivo»: café, avión, viaje, mente y papeleo. Todos son piezas de muestra.
