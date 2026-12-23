@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://torreszunigajuliocesar-beep.github.io/leadmotion/sitemap.xml
